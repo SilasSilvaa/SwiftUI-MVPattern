@@ -1,8 +1,7 @@
-//
-//  Product.swift
-//  MVPattern
-//
-//  Created by Silas Silva on 12/08/26.
-//
-
 import Foundation
+
+struct Product: Decodable {
+    let id: Int
+    let title: String
+    let price: Double
+}
