@@ -1,21 +1,23 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var vm = ProductListViewModel(webservice: Webservice())
+
+    @EnvironmentObject private var storeModel: StoreModel
 
     var body: some View {
         VStack {
             Text("Products")
-            List(vm.products) { product in
+            List(storeModel.products) { product in
                 Text("\(product.title)")
             }.task {
-                await vm.populateProducts()
+                await storeModel.populateProducts()
             }
         }
-        .padding() 
+        .padding()
     }
 }
 
 #Preview {
     ContentView()
+        .environmentObject(StoreModel(webservice: Webservice()))
 }
